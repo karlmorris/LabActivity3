@@ -25,7 +25,7 @@ class MainActivity : AppCompatActivity() {
 
             if (name.isEmpty()) {
                 // Bugfix #1
-                displayTextView.text = "Hello, Guest"
+                displayTextView.text = "Hello test, Guest"
             } else {
                 displayTextView.text = "Hello, $name"
             }
