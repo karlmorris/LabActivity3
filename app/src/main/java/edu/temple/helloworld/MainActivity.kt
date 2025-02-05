@@ -11,18 +11,25 @@ class MainActivity : AppCompatActivity() {
     // Declare view properties - the first one is done for you
     lateinit var displayTextView: TextView
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
         // Initialize with views defined in Layout - the first one is done for you
         displayTextView = findViewById(R.id.displayTextView)
+        val nameEditText = findViewById<EditText>(R.id.nameEditText)
 
-        
         findViewById<Button>(R.id.clickMeButton).setOnClickListener {
-            displayTextView.text = "Hello, ${findViewById<EditText>(R.id.nameEditText).text}"
+            val name = nameEditText.text.toString().trim()
+
+            if (name.isEmpty()) {
+                // Bugfix #1
+                displayTextView.text = "Hello test, Guest"
+            } else {
+                displayTextView.text = "Hello, $name"
+            }
         }
-
-
     }
 }
+
